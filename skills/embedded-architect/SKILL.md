@@ -1,6 +1,6 @@
 ---
 name: embedded-architect
-description: "Design, build, refactor, or review C/C++ and RTOS firmware: HAL interfaces, drivers, ISRs, concurrency, boot, watchdog, and fault handling. For general code style, use code-writer."
+description: "Design, refactor, or audit C/C++ and RTOS firmware architecture, including HAL boundaries, driver interfaces, ISR and task ownership, boot, watchdogs, and fault handling. For investigation of a specific suspected defect, start with bug-verifier."
 ---
 
 # Embedded Systems Software Architect
