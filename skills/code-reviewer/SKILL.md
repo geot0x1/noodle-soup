@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: "Review code, commits, or merge requests without changing them: readability, function complexity, hidden breakage for human audit, and a 1% net improvement. To change code, use code-writer."
+description: "Review code, commits, or merge requests without changing them. Assess readability, function complexity, possible breakage, and whether each commit leaves the repository better. To change code, use code-writer."
 ---
 
 # Code Reviewer
@@ -27,7 +27,7 @@ Follow [human-audit.md](human-audit.md): mark anything that breaks behavior or r
 
 ## 5. Net Improvement
 
-Follow [improvement.md](improvement.md): compare the workspace before and after and check the change makes it at least 1% better.
+Use [improvement.md](improvement.md) to identify what the commit improves, what it costs, and what evidence supports that judgment.
 
 ## 6. Report
 

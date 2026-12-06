@@ -24,8 +24,7 @@ One report, most severe first. Every finding has an exact `file:line`.
 | Function | CC | Cognitive | Lines | Nesting | Params | Suggested split |
 
 ## Net improvement
-| Metric | Before | After | Change |
-Verdict: Better | Neutral | Worse | Unmeasured
+Better | Neutral | Worse | Unclear — state the gain, the evidence, and any material cost.
 ```
 
 ## Example
@@ -46,12 +45,8 @@ Verdict: Better | Neutral | Worse | Unmeasured
 |---|---|---|---|---|---|---|
 | proc | 6 | 9 | 24 | 4 | 1 | order_total, sum_line_items, apply_bulk_discount |
 
-## Net improvement (lizard, ruff; touched files only)
-| Metric | Before | After | Change |
-|---|---|---|---|
-| Cognitive complexity (pre-existing functions) | 41 | 38 | −7.3% |
-| Warnings | 3 | 3 | 0% |
-Verdict: Better
+## Net improvement
+Unclear — total cognitive complexity fell from 41 to 38, but the deploy script still passes the removed flag. Confirm the intended CLI contract and verify the deployment path before judging the overall change.
 ```
 
 Keep each finding to one or two lines. Do not pad the report with praise or restate the diff.

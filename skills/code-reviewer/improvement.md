@@ -1,38 +1,18 @@
-# Net Improvement: At Least 1% Better
+# Leave the repository a little better
 
-Every new commit must leave the workspace at least 1% better than before it. A change that works but makes the touched code harder to read, more complex, or noisier is a regression.
+“1% better” describes the direction of each commit. Every commit should make one concrete improvement within its scope and preserve the behavior people rely on, except where the change intentionally revises it.
 
-## Required Metrics
+## Judge the change
 
-Measure these two on every review, on the base and on the change, over the **files the change touches**:
-
-| Metric | How to measure |
-|---|---|
-| **Complexity** | Sum of cognitive complexity of all functions in the touched files ([complexity.md](complexity.md)). Use the project's tool (`lizard`, `radon`, `eslint`, IDE metrics); count by hand only if none exists, and say so. |
-| **Warnings** | Compiler, linter, and static-analysis warnings in the touched files, from the project's own build and lint commands. |
-
-To get the base numbers, check out the base commit in a separate worktree or stash, run the same commands, and compare.
-
-## Optional Metrics
-
-Report these only when the project already produces them cheaply: test coverage of touched files, duplicated blocks, dead code. Never estimate them.
-
-## Score
-
-For each required metric, improvement = `(before − after) / before × 100%`. A metric that was 0 and stays 0 counts as unchanged; going from 0 to anything counts as worse.
-
-New code adds complexity. Do not count it against the change when the new functions meet the limits in [complexity.md](complexity.md) and are covered by tests; compare the pre-existing functions only.
+1. Name what improves and for whom. A commit can fix a defect, deliver a capability, clarify a contract, or make code easier to maintain.
+2. Show the difference using evidence that fits the claim. For a boundary fix, a test that fails before and passes after can establish the entire gain. For a readability change, point to the code a maintainer can now follow more easily.
+3. Check what the change costs. Explain any tradeoff and flag avoidable regressions. Use before-and-after measurements when they help establish a benefit or cost.
 
 ## Verdict
 
-- **Better:** at least one required metric improves by 1% or more, and neither gets worse.
-- **Neutral:** neither improves by 1%. Suggest one concrete improvement in the touched files: name the function and the change (extract, rename, delete dead branch, fix a warning).
-- **Worse:** either required metric gets worse. Blocking finding, unless the commit message gives a reason the human accepts.
+- **Better** when the evidence shows a concrete gain and justifies any tradeoffs.
+- **Neutral** when the change makes no meaningful difference.
+- **Worse** when the costs outweigh the benefit. Identify the regression and its impact.
+- **Unclear** when the available evidence cannot establish the outcome. State what would settle it.
 
-Show the numbers and the commands used. If a required metric cannot be measured, say why and mark the verdict **Unmeasured** instead of guessing.
-
-## See Also
-
-- [complexity.md](complexity.md) and [reader-load.md](reader-load.md): where the complexity numbers come from.
-- [human-audit.md](human-audit.md): a removed feature can shrink the numbers and still be a regression.
-- [report.md](report.md): the net improvement table format.
+Keep suggested improvements within the commit’s purpose. A focused fix can earn **Better** on its own.
