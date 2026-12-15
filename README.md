@@ -21,7 +21,7 @@ npx skills add <owner>/noodle-soup --skill embedded-architect
 | [bug-verifier](skills/bug-verifier/SKILL.md) | Hunting bugs: verify each before reporting, with a hardware test plan the human runs when only the target can prove it | — |
 | [code-reviewer](skills/code-reviewer/SKILL.md) | Reviewing readability, complexity, possible breakage, and whether each commit leaves the repository a little better | — |
 | [code-writer](skills/code-writer/SKILL.md) | Writing or refactoring code: reuses existing code, reorganizes what it touches, no comments unless truly necessary | — |
-| [embedded-architect](skills/embedded-architect/SKILL.md) | Designing, implementing, refactoring or auditing firmware architecture, HALs, drivers and concurrency in C/C++/RTOS | — |
+| [embedded-architect](skills/embedded-architect/SKILL.md) | Designing, implementing, refactoring or auditing firmware architecture, HALs, drivers, service APIs and concurrency in C/C++/RTOS | — |
 | [embedded-formal-verify](skills/embedded-formal-verify/SKILL.md) | Formally verifying a critical firmware property (ISR/task races, state machines, parsers, power-loss recovery) with TLA+ or CBMC, and leaving a project-local recheck skill | bug-verifier (hardware test plans) |
 | [git-commit](skills/git-commit/SKILL.md) | Creating commits that each leave the repository working | — |
 | [unit-tester](skills/unit-tester/SKILL.md) | Writing or fixing unit tests: prove the bug with a failing test, find the root cause, cover each use case, skip unnecessary tests | — |

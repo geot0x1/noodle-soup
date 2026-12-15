@@ -1,8 +1,10 @@
 # Clean Architecture & Interfaces (Dependency Inversion)
 
-- **Depend on Abstractions, Never Concrete Drivers:** High-level application logic must never depend on low-level peripheral drivers or vendor SDKs. Define narrow, clean interfaces (pure virtual classes in C++, or `struct` function-pointer vtables / opaque handles in C) and inject concrete drivers at initialization.
+- **Core boundary:** Keep vendor and driver calls behind narrow, host-testable interfaces.
 - **Thoughtful HAL Design:** Treat the HAL as a first-class API, not a thin wrapper around registers. Hide hardware quirks behind clear, ergonomic contracts so swapping an MCU or peripheral requires zero changes above the HAL boundary.
 - **Reusable & Host-Testable:** Keep business logic, protocols, and state machines completely decoupled from RTOS and hardware headers so every core module compiles and runs cleanly in off-target unit tests.
+- **Binding:** Fixed hardware can use direct calls inside a board adapter. Inject dependencies for runtime selection, alternate implementations or test doubles ([services.md](services.md)).
+- **Private Means Unreachable:** Each build target exposes only its public `include/` directory, never its source root.
 
 ## Example
 
@@ -45,10 +47,11 @@ A unit test now injects a fake `ByteSink` and checks the bytes.
 ## Review Checklist
 
 - Does any module above the HAL include a vendor or RTOS header (`stm32*.h`, `esp_*.h`, `nrf_*.h`, `FreeRTOS.h`)?
-- Does any core module call a concrete driver function instead of an injected interface?
+- Does core logic bypass its interface to call a concrete driver?
 - Can every core module (protocol, state machine, business logic) build and run in a host unit test?
 - Does each interface document its timing, blocking behavior, and which context (ISR/task) may call it?
 - Is every interface narrow, with no methods its callers do not use?
+- Does each public header compile alone, with no private header reachable through a public include path?
 
 ## See Also
 
