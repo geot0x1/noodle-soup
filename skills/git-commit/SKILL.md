@@ -1,6 +1,7 @@
 ---
 name: git-commit
 description: Create Git commits when the user asks to commit changes. When splitting changes, make each commit a coherent step that leaves the repository working.
+disable-model-invocation: true
 ---
 
 # Git Commit
